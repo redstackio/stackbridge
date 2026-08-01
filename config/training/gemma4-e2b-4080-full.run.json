@@ -1,0 +1,71 @@
+{
+  "model_name": "google/gemma-4-E2B-it",
+  "dataset_path": "../../data/redstack-vault/full-build/train.jsonl",
+  "output_dir": "../../artifacts/models/gemma4-e2b-4080-full-20260421-r1",
+  "max_seq_length": 1024,
+  "load_in_4bit": true,
+  "load_in_8bit": false,
+  "full_finetuning": false,
+  "seed": 3407,
+  "resume_from_checkpoint": "latest",
+  "gpu_memory_utilization": 0.6,
+  "lora": {
+    "r": 16,
+    "alpha": 16,
+    "dropout": 0.0,
+    "bias": "none",
+    "use_gradient_checkpointing": "unsloth",
+    "use_rslora": false,
+    "loftq_config": null,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "trainer": {
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "warmup_steps": 50,
+    "num_train_epochs": 1,
+    "learning_rate": 0.00008,
+    "logging_steps": 10,
+    "optim": "adamw_8bit",
+    "weight_decay": 0.01,
+    "lr_scheduler_type": "cosine",
+    "save_strategy": "steps",
+    "save_steps": 500,
+    "save_total_limit": 4,
+    "fp16": false,
+    "bf16": true,
+    "report_to": "none"
+  },
+  "response_only_training": {
+    "enabled": false,
+    "instruction_part": "<start_of_turn>user\n",
+    "response_part": "<start_of_turn>model\n"
+  },
+  "smoke_test": {
+    "enabled": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are ZeroStack, a web application security assistant."
+      },
+      {
+        "role": "user",
+        "content": "Summarize a SQL injection test plan in five bullets."
+      }
+    ],
+    "generation": {
+      "max_new_tokens": 128,
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "top_k": 20
+    }
+  }
+}

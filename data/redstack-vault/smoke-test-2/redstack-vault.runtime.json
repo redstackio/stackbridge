@@ -1,0 +1,65 @@
+{
+  "adapter": "stackbridge.adapters.redstack_vault:RedstackVaultAdapter",
+  "adapter_config": {
+    "vault_root": "/home/ermis/products/redstack/redstack-vault",
+    "manifest_path": "/home/ermis/products/ssh-scaffolding/data/redstack-vault/20260418T223035Z/source_manifest.jsonl",
+    "include_note_types": [
+      "procedures",
+      "attack-chains"
+    ],
+    "reference_note_types": [
+      "commands",
+      "tools",
+      "codes"
+    ],
+    "require_validated": true,
+    "require_verified": false,
+    "skip_truncated": true,
+    "max_reference_notes_per_example": 3,
+    "include_command_references": true,
+    "include_tool_references": true,
+    "include_code_references": false,
+    "include_globs": [
+      "**/*.md",
+      "**/*.txt",
+      "**/*.json"
+    ],
+    "exclude_globs": [
+      "**/.git/**",
+      "**/.obsidian/**",
+      "**/_assets/**",
+      "**/assets/images/**",
+      "**/assets/files/originals/**",
+      "**/node_modules/**",
+      "**/.venv/**",
+      "**/venv/**",
+      "**/dist/**",
+      "**/build/**"
+    ],
+    "max_examples": 3
+  },
+  "sanitizers": [
+    {
+      "callable": "stackbridge.sanitizers.builtin:ObsidianLinkSanitizer",
+      "config": {
+        "replace_hyphens": true
+      }
+    },
+    {
+      "callable": "stackbridge.sanitizers.builtin:SecurityRedactionSanitizer",
+      "config": {
+        "redact_emails": true,
+        "redact_jwts": true,
+        "redact_bearer_tokens": true,
+        "redact_aws_access_keys": true,
+        "redact_assignment_values": true
+      }
+    },
+    {
+      "callable": "stackbridge.sanitizers.builtin:WhitespaceNormalizerSanitizer"
+    }
+  ],
+  "default_system_prompt_path": "/home/ermis/products/ssh-scaffolding/prompts/system-prompt.example.txt",
+  "output_dataset_path": "/home/ermis/products/ssh-scaffolding/data/redstack-vault/smoke-test-2/train.jsonl",
+  "output_metadata_path": "/home/ermis/products/ssh-scaffolding/data/redstack-vault/smoke-test-2/train.meta.jsonl"
+}

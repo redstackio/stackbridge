@@ -1,0 +1,15 @@
+{
+  "adapter": "stackbridge.sources.chat_jsonl:ChatJsonlAdapter",
+  "adapter_config": {
+    "input_path": "../../examples/chatml.sample.jsonl",
+    "source_type": "existing_chat_jsonl"
+  },
+  "sanitizers": [
+    {
+      "callable": "stackbridge.sanitizers.builtin:WhitespaceNormalizerSanitizer"
+    }
+  ],
+  "default_system_prompt_path": "../../prompts/system-prompt.example.txt",
+  "output_dataset_path": "../../artifacts/datasets/chat-jsonl/train.jsonl",
+  "output_metadata_path": "../../artifacts/datasets/chat-jsonl/train.meta.jsonl"
+}

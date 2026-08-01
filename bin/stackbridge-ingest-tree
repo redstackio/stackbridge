@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+_SRC = _HERE.parent / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+from stackbridge.ingest import DEFAULT_EXCLUDE_GLOBS, build_manifest
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Walk a source tree and write a text-file manifest.")
+    parser.add_argument("--source-root", required=True, help="Root directory to ingest")
+    parser.add_argument("--output", required=True, help="Output manifest JSONL path")
+    parser.add_argument(
+        "--include-glob",
+        dest="include_globs",
+        action="append",
+        default=[],
+        help="Glob to include. Repeatable. Defaults to common text file types.",
+    )
+    parser.add_argument(
+        "--exclude-glob",
+        dest="exclude_globs",
+        action="append",
+        default=[],
+        help=f"Glob to exclude. Repeatable. Defaults: {', '.join(DEFAULT_EXCLUDE_GLOBS)}",
+    )
+    parser.add_argument(
+        "--max-bytes-per-file",
+        type=int,
+        default=256_000,
+        help="Read at most this many bytes from each file",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    include_globs = args.include_globs or None
+    exclude_globs = args.exclude_globs or None
+    manifest = build_manifest(
+        source_root=Path(args.source_root),
+        output_path=Path(args.output),
+        include_globs=include_globs,
+        exclude_globs=exclude_globs,
+        max_bytes_per_file=args.max_bytes_per_file,
+    )
+    print(f"Wrote {manifest.row_count} manifest rows to {manifest.output_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

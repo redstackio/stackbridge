@@ -1,0 +1,41 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Runtime output
+artifacts/
+
+# Unsloth caches
+unsloth_compiled_cache/
+*.unsloth/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Hugging Face / transformers caches
+.cache/
+
+# Claude Code
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Obsidian
+.obsidian/
+.obsidian-*/
+.trash/
+.smart-env/
+.smart-connections/
+*.canvas
+workspace.json
+workspace-mobile.json
+
+# General
+*.log
+.env
+*.local.env
+.DS_Store

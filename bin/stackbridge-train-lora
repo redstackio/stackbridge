@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+_SRC = _HERE.parent / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Train a LoRA SFT model from a JSON config.")
+    parser.add_argument("--config", required=True, help="Path to training JSON config")
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    from stackbridge.training import train_from_config
+
+    train_from_config(Path(args.config))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
